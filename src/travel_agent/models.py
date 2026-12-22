@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from sqlalchemy import Float, ForeignKey, Integer, String
+from sqlalchemy import JSON, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -46,3 +46,11 @@ class Fare(Base):
     source_freshness: Mapped[str | None] = mapped_column(String)
 
     search: Mapped[Search] = relationship(back_populates="fares")
+
+
+class EventCache(Base):
+    __tablename__ = "event_cache"
+
+    source: Mapped[str] = mapped_column(String, primary_key=True)
+    fetched_at: Mapped[str] = mapped_column(String, nullable=False)
+    listings: Mapped[list[dict[str, str]]] = mapped_column(JSON, nullable=False)

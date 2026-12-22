@@ -37,7 +37,7 @@ def test_storage_stamps_legacy_schema(tmp_path) -> None:
     with sqlite3.connect(db_path) as conn:
         revision = conn.execute("SELECT version_num FROM alembic_version").fetchone()
 
-    assert revision == ("20260730_0002",)
+    assert revision == ("20261221_0003",)
 
 
 def test_storage_upgrades_versioned_v1_schema(tmp_path) -> None:
@@ -51,7 +51,7 @@ def test_storage_upgrades_versioned_v1_schema(tmp_path) -> None:
         revision = conn.execute("SELECT version_num FROM alembic_version").fetchone()
         columns = {row[1] for row in conn.execute("PRAGMA table_info(fares)")}
 
-    assert revision == ("20260730_0002",)
+    assert revision == ("20261221_0003",)
     assert {"return_date", "trip_type", "price_kind", "source_freshness"} <= columns
 
 
@@ -94,7 +94,7 @@ def test_storage_upgrades_unversioned_v1_schema(tmp_path) -> None:
         revision = conn.execute("SELECT version_num FROM alembic_version").fetchone()
         columns = {row[1] for row in conn.execute("PRAGMA table_info(fares)")}
 
-    assert revision == ("20260730_0002",)
+    assert revision == ("20261221_0003",)
     assert {"return_date", "trip_type", "price_kind", "source_freshness"} <= columns
 
 
