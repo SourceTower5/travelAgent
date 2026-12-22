@@ -12,9 +12,9 @@ class Settings:
     ollama_model: str
 
 
-def load_settings() -> Settings:
+def load_settings(*, default_ollama_model: str = "ollama/qwen2.5:7b") -> Settings:
     load_dotenv()
     return Settings(
         database_path=os.getenv("TRAVEL_AGENT_DB", "travel_agent.sqlite"),
-        ollama_model=os.getenv("OLLAMA_MODEL", "ollama/qwen2.5:7b"),
+        ollama_model=os.getenv("OLLAMA_MODEL", default_ollama_model),
     )

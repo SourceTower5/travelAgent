@@ -71,6 +71,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Pause once for normal public access interaction before automated route scans",
     )
     scan.add_argument("--json", action="store_true", help="Print full scan results after persisting them")
+
+    ask = subparsers.add_parser("ask", help="Find Tokyo events this week with local Ollama")
+    ask.add_argument("question", help="For example, 'What is there to do in Tokyo this week?'")
+    ask.add_argument("--chat", action="store_true", help="Continue with follow-up questions")
+    ask.add_argument("--refresh", action="store_true", help="Refresh the six-hour calendar cache")
+    ask.add_argument("--limit", type=int, default=5, help="Number of listings to show (default 5)")
     return parser
 
 
@@ -308,6 +314,10 @@ def main() -> int:
             return run_check(args)
         if args.command == "scan":
             return run_scan(args)
+        if args.command == "ask":
+            from travel_agent.events import run_ask
+
+            return run_ask(args)
     except ValueError as exc:
         parser.error(str(exc))
 
