@@ -1,6 +1,7 @@
 # Travel Agent
 
-Small personal travel availability checker. It is designed to run manually first, then later from cron or Windows Task Scheduler.
+Personal flight availability checker and Tokyo event finder. Run it manually
+or schedule fare checks with cron or Windows Task Scheduler.
 
 ## Safety Boundary
 
@@ -23,6 +24,46 @@ cp .env.example .env
 Edit `.env` with any API keys you choose to use. Do not put real secrets in source files.
 
 ## Run
+
+### Ask about Tokyo events
+
+With Ollama running locally at `http://127.0.0.1:11434`, try:
+
+```bash
+ollama list
+# Only if the model is missing:
+ollama pull qwen2.5-coder:7b
+
+uv run travel-agent ask "What is there to do in Tokyo this week?" --chat
+uv run travel-agent ask "Any free events in Shinjuku this weekend?" --limit 10
+```
+
+In chat, try “Anything free?” or “What about Saturday?” Type a category
+such as `illumination` or a neighborhood such as `Shibuya` to change just
+that filter. The app checks names against the calendar and corrects close,
+unambiguous spelling matches. Each answer shows the applied filters.
+Use `all categories` to clear the topic, `reset` to clear all filters, or
+press Enter on an empty line to quit. Omit `--chat` for one answer.
+Only the latest search filters carry over within a session.
+Set `OLLAMA_MODEL` to select another installed local chat model with structured
+output support. No cloud API key or browser session is needed.
+
+Python reads [Tokyo Cheapo's weekly calendar](https://tokyocheapo.com/events/this-week/),
+filters its listings and prints up to five matches by default, soonest ending
+first. The date window runs from today through Sunday in Japan. You can also
+ask for today, tomorrow, an upcoming weekday or the weekend within that window.
+Area searches use listed neighborhoods, and topic searches match titles and
+categories. Free and paid filters both exclude unknown prices. A date range
+can include days when an event is closed. Check the linked listing for exact
+times, admission conditions and ticket availability.
+
+The app caches public event fields in SQLite for six hours or until the week
+changes in Tokyo. Add `--refresh` to fetch again. Failed refreshes report an
+error and preserve the previous snapshot. Only the question and prior filters
+go to local Ollama. Tokyo Cheapo receives requests for public calendar pages,
+without any chat content. The app stores no chat transcript.
+
+### Flight checks
 
 Mock provider:
 
@@ -179,7 +220,9 @@ uv run pytest
 
 ## Database Migrations
 
-Search history is stored in SQLite through SQLAlchemy models and Alembic migrations. The app upgrades the configured database to the latest migration during `travel-agent check` and `travel-agent scan`.
+Search history and the event cache are stored in SQLite through SQLAlchemy
+and Alembic. The app upgrades the configured database when `check`, `scan`,
+or `ask` first needs storage.
 
 Run migrations manually:
 

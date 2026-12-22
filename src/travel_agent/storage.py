@@ -10,7 +10,7 @@ from sqlalchemy import create_engine, func, inspect, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import sessionmaker
 
-from travel_agent.models import Fare, Search
+from travel_agent.models import EventCache, Fare, Search
 from travel_agent.providers.base import FareOption, SearchQuery
 
 logger = logging.getLogger(__name__)
@@ -81,6 +81,14 @@ class SearchHistoryStore:
 
     def count_fares(self) -> int:
         return self._count(Fare)
+
+    def event_snapshot(self, source: str) -> EventCache | None:
+        with self.session_factory() as session:
+            return session.get(EventCache, source)
+
+    def save_event_snapshot(self, source: str, fetched_at: datetime, listings: list[dict[str, str]]) -> None:
+        with self.session_factory.begin() as session:
+            session.merge(EventCache(source=source, fetched_at=fetched_at.isoformat(), listings=listings))
 
     def _count(self, model: type[Search] | type[Fare]) -> int:
         with self.session_factory() as session:
