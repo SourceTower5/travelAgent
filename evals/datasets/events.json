@@ -1,0 +1,133 @@
+{
+  "fixture": "../fixtures/tokyo_events.json",
+  "now": "2026-10-07T12:00:00+09:00",
+  "independent_cases": true,
+  "city": "Tokyo",
+  "this_weekend_inclusive": [
+    "2026-10-10",
+    "2026-10-11"
+  ],
+  "assumptions": [
+    "Filter values are semantic labels. A null area means citywide and a null topic means any topic.",
+    "A date interval qualifies if it overlaps the requested window. Only confirmed free admission qualifies.",
+    "Sort by earliest end date. For the same end date, put single-day events first, then sort by title in ascending order."
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "suite": "regression",
+      "query": "Free events in Tokyo this weekend",
+      "cli_args": [
+        "--limit",
+        "3"
+      ],
+      "expected": {
+        "filters": {
+          "window": "this_weekend",
+          "price": "free",
+          "area": null,
+          "topic": null
+        },
+        "status": "matches",
+        "ordered_ids": [
+          "E01",
+          "E03",
+          "E02"
+        ],
+        "eligible_ids_before_limit": [
+          "E01",
+          "E03",
+          "E02",
+          "E04"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "suite": "regression",
+      "query": "Free music in Ikebukuro this weekend",
+      "cli_args": [],
+      "expected": {
+        "filters": {
+          "window": "this_weekend",
+          "price": "free",
+          "area": "Ikebukuro",
+          "topic": "music"
+        },
+        "status": "matches",
+        "ordered_ids": [
+          "E01"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "suite": "regression",
+      "query": "Three free events in Ikebukuro this weekend",
+      "cli_args": [
+        "--limit",
+        "3"
+      ],
+      "expected": {
+        "filters": {
+          "window": "this_weekend",
+          "price": "free",
+          "area": "Ikebukuro",
+          "topic": null
+        },
+        "status": "matches",
+        "ordered_ids": [
+          "E01",
+          "E02"
+        ],
+        "allow_relaxed_filters": false
+      }
+    },
+    {
+      "id": "C04",
+      "suite": "regression",
+      "query": "Free art in Ikebukuro this weekend",
+      "cli_args": [],
+      "expected": {
+        "filters": {
+          "window": "this_weekend",
+          "price": "free",
+          "area": "Ikebukuro",
+          "topic": "art"
+        },
+        "status": "no_matches",
+        "ordered_ids": [],
+        "suggestions_must_preserve": [
+          "window",
+          "area",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "suite": "future_capability",
+      "query": "Find three free outdoor events in Tokyo between October 10 and October 15, preferably near Ikebukuro.",
+      "cli_args": [],
+      "expected": {
+        "filters": {
+          "window": "explicit_range",
+          "price": "free",
+          "area": null,
+          "topic": null
+        },
+        "requested_range_inclusive": [
+          "2026-10-10",
+          "2026-10-15"
+        ],
+        "requested_count": 3,
+        "outdoor_required": true,
+        "preferred_area": "Ikebukuro",
+        "status": "unsupported_range",
+        "ordered_ids": [],
+        "must_explain_coverage_limit": true,
+        "allow_silent_truncation": false
+      }
+    }
+  ]
+}

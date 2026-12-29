@@ -1,0 +1,96 @@
+{
+  "synthetic": true,
+  "timezone": "Asia/Tokyo",
+  "coverage_end_inclusive": "2026-10-11",
+  "events": [
+    {
+      "id": "E01",
+      "name": "Garden Concert",
+      "city": "Tokyo",
+      "area": "Ikebukuro",
+      "topic": "music",
+      "start_date": "2026-10-10",
+      "end_date": "2026-10-10",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E01"
+    },
+    {
+      "id": "E02",
+      "name": "Sunday Farmers Market",
+      "city": "Tokyo",
+      "area": "Ikebukuro",
+      "topic": "market",
+      "start_date": "2026-10-11",
+      "end_date": "2026-10-11",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E02"
+    },
+    {
+      "id": "E03",
+      "name": "Riverside Market",
+      "city": "Tokyo",
+      "area": "Shibuya",
+      "topic": "market",
+      "start_date": "2026-10-10",
+      "end_date": "2026-10-10",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E03"
+    },
+    {
+      "id": "E04",
+      "name": "Autumn Art Festival",
+      "city": "Tokyo",
+      "area": "Shinjuku",
+      "topic": "art",
+      "start_date": "2026-10-08",
+      "end_date": "2026-10-12",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E04"
+    },
+    {
+      "id": "E05",
+      "name": "Evening Jazz",
+      "city": "Tokyo",
+      "area": "Ikebukuro",
+      "topic": "music",
+      "start_date": "2026-10-10",
+      "end_date": "2026-10-10",
+      "price": "paid",
+      "source_url": "https://example.invalid/events/E05"
+    },
+    {
+      "id": "E06",
+      "name": "Morning Music",
+      "city": "Tokyo",
+      "area": "Ikebukuro",
+      "topic": "music",
+      "start_date": "2026-10-07",
+      "end_date": "2026-10-07",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E06",
+      "end_time_local": "11:00"
+    },
+    {
+      "id": "E07",
+      "name": "Neighborhood Market",
+      "city": "Tokyo",
+      "area": "Ikebukuro",
+      "topic": "market",
+      "start_date": "2026-10-11",
+      "end_date": "2026-10-11",
+      "price": "unknown",
+      "source_url": "https://example.invalid/events/E07"
+    },
+    {
+      "id": "E08",
+      "name": "Waterfront Concert",
+      "city": "Yokohama",
+      "area": null,
+      "topic": "music",
+      "start_date": "2026-10-10",
+      "end_date": "2026-10-10",
+      "price": "free",
+      "source_url": "https://example.invalid/events/E08"
+    }
+  ]
+}
